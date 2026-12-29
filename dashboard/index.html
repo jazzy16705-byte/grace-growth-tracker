@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grace growth tracker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="sample">Sample data. Every clinic, person and number on this page is made up.</p>
+<div class="gt">
+  <header class="gt-head" id="top">
+    <h1>Grace growth tracker</h1>
+    <p class="gt-sub">Replies waiting on you: <b data-draw="s-due" data-source="totals" data-field="waiting" data-row="0">—</b>. Demos booked: <b data-draw="s-demo" data-source="totals" data-field="demos" data-row="0">—</b>. Drafts ready to publish: <b data-draw="s-draft" data-source="totals" data-field="drafts" data-row="0">—</b>.</p>
+  </header>
+
+  <section class="gt-kpis" id="totals-row" aria-label="Totals">
+    <div class="gt-card" id="card-demos" data-embeddable><div class="gt-num" data-draw="k-demo" data-source="totals" data-field="demos" data-row="0">—</div><div class="gt-lab">Demos booked</div></div>
+    <div class="gt-card" id="card-signed" data-embeddable><div class="gt-num" data-draw="k-signed" data-source="totals" data-field="signed" data-row="0">—</div><div class="gt-lab">Signed up</div></div>
+    <div class="gt-card" id="card-yes" data-embeddable><div class="gt-num" data-draw="k-yes" data-source="totals" data-field="yes" data-row="0">—</div><div class="gt-lab">YES replies since Nov 16</div></div>
+    <div class="gt-card" id="card-texts" data-embeddable><div class="gt-num" data-draw="k-texts" data-source="totals" data-field="texts" data-row="0">—</div><div class="gt-lab">Texts sent since Nov 16</div></div>
+    <div class="gt-card" id="card-opt" data-embeddable><div class="gt-num" data-draw="k-opt" data-source="totals" data-field="opt_rate" data-row="0">—</div><div class="gt-lab">Opt outs per 100 texts</div></div>
+    <div class="gt-card" id="card-views" data-embeddable><div class="gt-num" data-draw="k-views" data-source="totals" data-field="views" data-row="0">—</div><div class="gt-lab">Views on my videos</div></div>
+  </section>
+
+  <section class="gt-sec" id="follow-ups">
+    <h2>Follow ups due</h2>
+    <p class="gt-sub">Oldest first. A clinic that replied is due from the day it wrote.</p>
+    <div class="gt-wrap"><table class="gt-tab" id="due-table" data-source="leads" data-row-key="id">
+      <thead><tr><th data-field="due_on"><button type="button" disabled>Due</button></th><th data-field="name"><button type="button" disabled>Clinic</button></th><th data-field="contact_name"><button type="button" disabled>Contact</button></th><th data-field="next_step"><button type="button" disabled>Next step</button></th><th data-field="last_reply"><button type="button" disabled>Last reply</button></th></tr></thead>
+      <tbody data-draw="due-rows"></tbody></table></div>
+  </section>
+
+  <section class="gt-sec" id="trends">
+    <h2>Outreach by week</h2>
+    <div class="gt-charts">
+      <div class="gt-card gt-sec" id="chart-texts" data-embeddable data-source="weekly"><p>Texts sent</p><div class="gt-plot" data-draw="c-texts"></div></div>
+      <div class="gt-card gt-sec" id="chart-replies" data-embeddable data-source="weekly"><p>YES replies and opt outs</p>
+        <div class="gt-leg"><span><i class="gt-dot" style="background:var(--color-ok)"></i>YES replies</span><span><i class="gt-dot" style="background:var(--color-bad)"></i>Opt outs</span></div>
+        <div class="gt-plot" data-draw="c-replies"></div></div>
+    </div>
+    <p class="gt-lab">Each bar is a week starting Monday. Test clinics are left out.</p>
+  </section>
+
+  <section class="gt-sec" id="leads">
+    <h2>Leads</h2>
+    <div class="gt-bar">
+      <input class="gt-search" id="lead-q" type="search" placeholder="Search clinic, contact or city" aria-label="Search leads">
+      <select class="dash-select" id="lead-stage" aria-label="Stage"><option value="">All stages</option><option>New</option><option>Contacted</option><option>Replied</option><option>Demo booked</option><option>Signed up</option><option>Closed</option></select>
+      <select class="dash-select" id="lead-source" aria-label="Source"><option value="">All sources</option><option>Researched list</option><option>Text outreach</option><option>Cold call</option></select>
+      <select class="dash-select" id="lead-phone" aria-label="Phone check"><option value="">Any phone check</option><option value="OK">Not on a do not call list</option><option>Not checked</option><option>Check is old</option><option>Do not call list</option><option>Do not contact</option></select>
+      <span class="gt-sub"><span data-draw="lead-count">—</span> shown</span>
+    </div>
+    <div class="gt-wrap"><table class="gt-tab" id="lead-table" data-source="leads" data-row-key="id">
+      <thead><tr>
+        <th data-field="name"><button type="button">Clinic</button></th><th data-field="contact_name"><button type="button">Contact</button></th><th data-field="stage"><button type="button">Stage</button></th><th data-field="next_step"><button type="button">Next step</button></th><th data-field="due_on"><button type="button">Due</button></th><th data-field="last_touch"><button type="button">Last touch</button></th><th data-field="phone_status"><button type="button">Phone check</button></th><th data-field="phone"><button type="button">Phone</button></th><th data-field="email"><button type="button">Email</button></th><th data-field="source"><button type="button">Source</button></th><th data-field="notes"><button type="button">Notes</button></th>
+      </tr></thead><tbody data-draw="lead-rows"></tbody></table></div>
+  </section>
+
+  <section class="gt-sec" id="content">
+    <h2>Content</h2>
+    <div class="gt-bar">
+      <select class="dash-select" id="con-owner" aria-label="Whose content"><option value="">Mine and competitors</option><option value="Mine">Mine</option><option value="Competitor">Competitors</option></select>
+      <select class="dash-select" id="con-status" aria-label="Status"><option value="">All statuses</option><option>Idea</option><option>Draft</option><option>In review</option><option>Scheduled</option><option>Live</option></select>
+      <span class="gt-sub"><span data-draw="con-count">—</span> shown</span>
+    </div>
+    <div class="gt-wrap"><table class="gt-tab" id="con-table" data-source="content" data-row-key="id">
+      <thead><tr>
+        <th data-field="title"><button type="button">Title</button></th><th data-field="brand"><button type="button">Brand</button></th><th data-field="platform"><button type="button">Where</button></th><th data-field="status"><button type="button">Status</button></th><th data-field="published_on"><button type="button">Published</button></th><th data-field="views"><button type="button">Views</button></th><th data-field="views_change"><button type="button">Change</button></th><th data-field="likes"><button type="button">Likes</button></th><th data-field="next_step"><button type="button">Next step</button></th><th data-field="notes"><button type="button">Notes</button></th>
+      </tr></thead><tbody data-draw="con-rows"></tbody></table></div>
+    <p class="gt-lab">Views and likes are public YouTube counts, last checked <span data-draw="checked" data-source="content">—</span>. Change compares the last two checks.</p>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="sample-data.js"></script>
+<script src="runtime.js"></script>
+<script src="tracker.js"></script>
+</body>
+</html>
